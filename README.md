@@ -1,4 +1,4 @@
-# Begüm Demir — Actress Portfolio Website
+# Begüm Atak — Actress Portfolio Website
 
 A modern, elegant Turkish-language actress portfolio built with Next.js 14 App Router, TypeScript, Tailwind CSS, and Framer Motion.
 
