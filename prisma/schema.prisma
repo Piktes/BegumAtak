@@ -1,0 +1,87 @@
+// Prisma Schema — Begüm Portfolio
+// Phase 1: Public site only (no auth, no admin, no analytics yet)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────
+// PHASE 1 MODELS
+// Content is currently served from lib/content.ts (static data).
+// These models are defined now so the schema is ready when the
+// admin panel / CMS is added in a later phase.
+// ─────────────────────────────────────────────────────────────────
+
+model PortfolioItem {
+  id        String   @id @default(cuid())
+  title     String
+  year      Int
+  role      String
+  category  String   // sinema | dizi | tiyatro | editorial
+  type      String   // photo | video
+  media     String
+  thumbnail String
+  caption   String
+  featured  Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  date        DateTime
+  location    String
+  description String
+  link        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PressItem {
+  id        String   @id @default(cuid())
+  outlet    String
+  title     String
+  date      DateTime
+  url       String
+  excerpt   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────────────────────────
+// RESERVED FOR FUTURE PHASES — DO NOT USE IN PHASE 1
+// ─────────────────────────────────────────────────────────────────
+
+// TODO Phase 2 — Analytics: uncomment when /api/track is implemented
+// model PageView {
+//   id        String   @id @default(cuid())
+//   path      String
+//   referrer  String?
+//   country   String?
+//   createdAt DateTime @default(now())
+// }
+
+// TODO Phase 2 — Newsletter: uncomment when /api/subscribe is implemented
+// model Subscriber {
+//   id          String    @id @default(cuid())
+//   email       String    @unique
+//   confirmedAt DateTime?
+//   createdAt   DateTime  @default(now())
+// }
+
+// TODO Phase 3 — Admin panel: uncomment when auth is implemented
+// model User {
+//   id        String   @id @default(cuid())
+//   email     String   @unique
+//   name      String?
+//   role      String   @default("admin")
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }

@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 text-charcoal dark:bg-charcoal dark:text-cream-100;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  }
+
+  ::selection {
+    background-color: #C9A96E;
+    color: white;
+  }
+
+  /* Turkish character ligature support */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  /* Divider line */
+  .divider {
+    @apply w-16 h-px bg-gold-300 mx-auto my-6;
+  }
+
+  /* Gold accent line — left-aligned */
+  .divider-left {
+    @apply w-12 h-px bg-gold-300 my-5;
+  }
+
+  /* Section label (small caps above title) */
+  .section-label {
+    @apply text-xs tracking-[0.3em] uppercase font-sans text-gold-300;
+  }
+
+  /* Elegant button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 border border-charcoal dark:border-cream-200
+      text-charcoal dark:text-cream-200 text-sm tracking-widest uppercase font-sans
+      hover:bg-charcoal hover:text-cream-100 dark:hover:bg-cream-200 dark:hover:text-charcoal
+      transition-all duration-300 ease-out;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 border border-gold-300
+      text-gold-300 text-sm tracking-widest uppercase font-sans
+      hover:bg-gold-300 hover:text-charcoal
+      transition-all duration-300 ease-out;
+  }
+
+  /* Input field */
+  .input-elegant {
+    @apply w-full bg-transparent border-b border-charcoal-100 dark:border-charcoal-100
+      text-charcoal dark:text-cream-100 placeholder-charcoal-300 dark:placeholder-charcoal-300
+      focus:outline-none focus:border-gold-300 dark:focus:border-gold-300
+      pb-3 text-sm font-sans transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  /* Hero text shadow */
+  .text-shadow {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Aspect ratio helpers */
+  .aspect-portrait {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* Smooth underline animation */
+  .link-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px
+      after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Hide scrollbar but keep scrollability */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
